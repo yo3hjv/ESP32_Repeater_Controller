@@ -1,0 +1,80 @@
+<div class="main-content">
+  <h2 class="lang-homepage-title">Repeater Status</h2>
+  
+  <div class="card">
+    <div class="card-header lang-repeater-status">Repeater Status</div>
+    <div class="card-body">
+      <div class="status-item">
+        <span class="lang-repeater-state">Repeater State:</span>
+        <span class="status-value">
+          <span class="status-indicator status-active"></span>
+          <span class="lang-active">Active</span>
+        </span>
+      </div>
+      <div class="status-item">
+        <span class="lang-rssi-level">RSSI Level:</span>
+        <span class="status-value">{RSSI_VALUE}</span>
+      </div>
+      <div class="status-item">
+        <span class="lang-carrier-detect">Carrier Detect:</span>
+        <span class="status-value">
+          <span class="status-indicator status-inactive"></span>
+          <span class="lang-inactive">Inactive</span>
+        </span>
+      </div>
+      <div class="status-item">
+        <span class="lang-ptt-status">PTT Status:</span>
+        <span class="status-value">
+          <span class="status-indicator status-inactive"></span>
+          <span class="lang-inactive">Inactive</span>
+        </span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="card">
+    <div class="card-header lang-wifi-status">WiFi Status</div>
+    <div class="card-body">
+      <div class="status-item">
+        <span class="lang-wifi-mode">WiFi Mode:</span>
+        <span class="status-value">{WIFI_MODE}</span>
+      </div>
+      <div class="status-item">
+        <span class="lang-ssid">SSID:</span>
+        <span class="status-value">{SSID}</span>
+      </div>
+      <div class="status-item">
+        <span class="lang-ip-address">IP Address:</span>
+        <span class="status-value">{IP_ADDRESS}</span>
+      </div>
+      <div class="status-item">
+        <span class="lang-signal-strength">Signal Strength:</span>
+        <span class="status-value">{SIGNAL_STRENGTH}</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="card">
+    <div class="card-header lang-system-info">System Information</div>
+    <div class="card-body">
+      <div class="status-item">
+        <span class="lang-uptime">Uptime:</span>
+        <span class="status-value">{UPTIME}</span>
+      </div>
+      <div class="status-item">
+        <span class="lang-free-memory">Free Memory:</span>
+        <span class="status-value">{FREE_MEMORY}</span>
+      </div>
+      <div class="status-item">
+        <span class="lang-firmware-version">Firmware Version:</span>
+        <span class="status-value">{FIRMWARE_VERSION}</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="action-buttons">
+    <a href="/sendbeacon" class="btn lang-send-beacon">Send Beacon</a>
+    <a href="/upload" class="btn lang-upload-files">Upload Files</a>
+    <a href="/switchtoap" class="btn btn-danger lang-switch-ap">Switch to AP Mode</a>
+  </div>
+</div>

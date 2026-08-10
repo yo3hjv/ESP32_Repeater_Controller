@@ -1,0 +1,203 @@
+<div class="main-content">
+  <h2 class="lang-settings-title">Repeater Settings</h2>
+  
+  <form id="settings-form" action="/settingssave" method="post">
+    <!-- Hardware Settings Section -->
+    <div class="card settings-section">
+      <div class="card-header lang-hardware-settings">Hardware Settings</div>
+      <div class="card-body">
+        <div class="form-group">
+          <label for="lcd-enabled" class="lang-lcd-enabled">LCD Display:</label>
+          <select id="lcd-enabled" name="lcd-enabled" class="form-control">
+            <option value="1" class="lang-enabled">Enabled</option>
+            <option value="0" class="lang-disabled">Disabled</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="lcd-address" class="lang-lcd-address">LCD I2C Address:</label>
+          <input type="text" id="lcd-address" name="lcd-address" class="form-control" value="0x27">
+          <small class="form-text lang-lcd-address-help">Hexadecimal address (e.g., 0x27)</small>
+        </div>
+        
+        <div class="form-group">
+          <label for="beacon-pin" class="lang-beacon-pin">Beacon Pin:</label>
+          <select id="beacon-pin" name="beacon-pin" class="form-control">
+            <option value="25">25</option>
+            <option value="26">26</option>
+            <option value="27">27</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="courtesy-pin" class="lang-courtesy-pin">Courtesy Tone Pin:</label>
+          <select id="courtesy-pin" name="courtesy-pin" class="form-control">
+            <option value="25">25</option>
+            <option value="26">26</option>
+            <option value="27">27</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="tail-pin" class="lang-tail-pin">Tail Tone Pin:</label>
+          <select id="tail-pin" name="tail-pin" class="form-control">
+            <option value="25">25</option>
+            <option value="26">26</option>
+            <option value="27">27</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    
+    <!-- RSSI Hysteresis Settings -->
+    <div class="card settings-section">
+      <div class="card-header lang-rssi-settings">RSSI Hysteresis Settings</div>
+      <div class="card-body">
+        <div class="form-group">
+          <label for="rssi-threshold" class="lang-rssi-threshold">RSSI Threshold:</label>
+          <input type="number" id="rssi-threshold" name="rssi-threshold" class="form-control" min="0" max="4095" value="2000">
+          <small class="form-text lang-rssi-threshold-help">ADC value (0-4095) to trigger carrier detect</small>
+        </div>
+        
+        <div class="form-group">
+          <label for="rssi-hysteresis" class="lang-rssi-hysteresis">RSSI Hysteresis:</label>
+          <input type="number" id="rssi-hysteresis" name="rssi-hysteresis" class="form-control" min="0" max="1000" value="100">
+          <small class="form-text lang-rssi-hysteresis-help">Hysteresis value to prevent oscillation</small>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Timing Hysteresis Settings -->
+    <div class="card settings-section">
+      <div class="card-header lang-timing-settings">Timing Settings</div>
+      <div class="card-body">
+        <div class="form-group">
+          <label for="hang-time" class="lang-hang-time">Hang Time (ms):</label>
+          <input type="number" id="hang-time" name="hang-time" class="form-control" min="0" max="10000" value="3000">
+          <small class="form-text lang-hang-time-help">Time to keep PTT active after carrier drops</small>
+        </div>
+        
+        <div class="form-group">
+          <label for="timeout" class="lang-timeout">Timeout (sec):</label>
+          <input type="number" id="timeout" name="timeout" class="form-control" min="0" max="600" value="180">
+          <small class="form-text lang-timeout-help">Maximum transmission time before timeout</small>
+        </div>
+        
+        <div class="form-group">
+          <label for="timeout-penalty" class="lang-timeout-penalty">Timeout Penalty (sec):</label>
+          <input type="number" id="timeout-penalty" name="timeout-penalty" class="form-control" min="0" max="300" value="30">
+          <small class="form-text lang-timeout-penalty-help">Lockout time after timeout</small>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Beacon Settings -->
+    <div class="card settings-section">
+      <div class="card-header lang-beacon-settings">Beacon Settings</div>
+      <div class="card-body">
+        <div class="form-group">
+          <label for="beacon-text" class="lang-beacon-text">Beacon Text:</label>
+          <input type="text" id="beacon-text" name="beacon-text" class="form-control" value="DE {CALLSIGN}">
+        </div>
+        
+        <div class="form-group">
+          <label for="beacon-interval" class="lang-beacon-interval">Beacon Interval (min):</label>
+          <input type="number" id="beacon-interval" name="beacon-interval" class="form-control" min="0" max="1440" value="60">
+          <small class="form-text lang-beacon-interval-help">0 = disabled, otherwise minutes between beacons</small>
+        </div>
+        
+        <div class="form-group">
+          <label for="beacon-speed" class="lang-beacon-speed">CW Speed (WPM):</label>
+          <input type="number" id="beacon-speed" name="beacon-speed" class="form-control" min="5" max="30" value="15">
+        </div>
+        
+        <div class="form-group">
+          <label for="beacon-tone" class="lang-beacon-tone">CW Tone (Hz):</label>
+          <input type="number" id="beacon-tone" name="beacon-tone" class="form-control" min="400" max="1200" value="800">
+        </div>
+      </div>
+    </div>
+    
+    <!-- Courtesy Tone Settings -->
+    <div class="card settings-section">
+      <div class="card-header lang-courtesy-settings">Courtesy Tone Settings</div>
+      <div class="card-body">
+        <div class="form-group">
+          <label for="courtesy-enabled" class="lang-courtesy-enabled">Courtesy Tone:</label>
+          <select id="courtesy-enabled" name="courtesy-enabled" class="form-control">
+            <option value="1" class="lang-enabled">Enabled</option>
+            <option value="0" class="lang-disabled">Disabled</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="courtesy-tone" class="lang-courtesy-tone">Tone Frequency (Hz):</label>
+          <input type="number" id="courtesy-tone" name="courtesy-tone" class="form-control" min="400" max="2000" value="1000">
+        </div>
+        
+        <div class="form-group">
+          <label for="courtesy-duration" class="lang-courtesy-duration">Duration (ms):</label>
+          <input type="number" id="courtesy-duration" name="courtesy-duration" class="form-control" min="50" max="1000" value="200">
+        </div>
+      </div>
+    </div>
+    
+    <!-- Tail Tone Settings -->
+    <div class="card settings-section">
+      <div class="card-header lang-tail-settings">Tail Tone Settings</div>
+      <div class="card-body">
+        <div class="form-group">
+          <label for="tail-enabled" class="lang-tail-enabled">Tail Tone:</label>
+          <select id="tail-enabled" name="tail-enabled" class="form-control">
+            <option value="1" class="lang-enabled">Enabled</option>
+            <option value="0" class="lang-disabled">Disabled</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="tail-tone" class="lang-tail-tone">Tone Frequency (Hz):</label>
+          <input type="number" id="tail-tone" name="tail-tone" class="form-control" min="400" max="2000" value="600">
+        </div>
+        
+        <div class="form-group">
+          <label for="tail-duration" class="lang-tail-duration">Duration (ms):</label>
+          <input type="number" id="tail-duration" name="tail-duration" class="form-control" min="50" max="1000" value="150">
+        </div>
+      </div>
+    </div>
+    
+    <!-- WiFi Settings -->
+    <div class="card settings-section">
+      <div class="card-header lang-wifi-settings">WiFi Settings</div>
+      <div class="card-body">
+        <div class="form-group">
+          <label for="ap-ssid" class="lang-ap-ssid">AP SSID:</label>
+          <input type="text" id="ap-ssid" name="ap-ssid" class="form-control" value="ESP32_Repeater">
+        </div>
+        
+        <div class="form-group">
+          <label for="ap-password" class="lang-ap-password">AP Password:</label>
+          <input type="password" id="ap-password" name="ap-password" class="form-control" value="">
+          <small class="form-text lang-ap-password-help">Leave empty for open network or enter at least 8 characters</small>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Callsign Settings -->
+    <div class="card settings-section">
+      <div class="card-header lang-callsign-settings">Callsign Settings</div>
+      <div class="card-body">
+        <div class="form-group">
+          <label for="callsign" class="lang-callsign">Callsign:</label>
+          <input type="text" id="callsign" name="callsign" class="form-control" value="YO3HJV">
+        </div>
+      </div>
+    </div>
+    
+    <div class="form-actions">
+      <button type="submit" class="btn btn-success lang-save-settings">Save Settings</button>
+      <a href="/downloadsettings" class="btn lang-download-settings">Download Settings</a>
+      <button type="reset" class="btn lang-reset-form">Reset Form</button>
+    </div>
+  </form>
+</div>
